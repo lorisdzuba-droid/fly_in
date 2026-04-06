@@ -1,0 +1,29 @@
+nb_drones: 2
+
+start_hub: start 0 0 [color=green]
+hub: a1 1 0 [color=blue]
+hub: a2 2 0 [color=blue]
+hub: b1 2 0 [color=red]
+hub: b2 2 0 [color=red]
+hub: b3 2 0 [color=red]
+hub: c1 2 0 [color=green]
+hub: c2 2 0 [color=green]
+hub: d1 2 0 [color=purple]
+hub: d2 2 1000 [color=purple]
+hub: d3 2 100 [color=purple]
+end_hub: goal 3 0 [color=rainbow]
+
+connection: start-a1 [max_link_capacity=-2]
+connection: start-b1
+connection: start-c1
+connection: start-d1
+connection: a1-a2
+connection: a2-goal
+connection: b1-b2
+connection: b2-b3
+connection: b3-goal
+connection: c1-c2
+connection: c2-b2
+connection: d1-c1
+connection: c2-d2
+connection: d2-goal
