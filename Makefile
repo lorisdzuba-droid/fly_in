@@ -20,10 +20,18 @@ install:
 	uv sync
 
 run:
-	@if [ -z "$(MAP_DIR)" ]; then echo "Unknown prefix '$(PREFIX)'. Use C, E, H or M."; exit 1; fi
-	@map=$$(ls -d $(MAP_DIR)/$(NUM)_* 2>/dev/null | head -1); \
-	if [ -z "$$map" ]; then echo "No map found for $(LEVEL) in $(MAP_DIR)"; exit 1; fi; \
-	uv run -m src.main "$$map"
+		@if [ -z "$(MAP_DIR)" ]; then \
+		echo "Unknown prefix '$(PREFIX)'. Using default map."; \
+		uv run python3 -m src.main "maps/easy/03_basic_capacity.txt"; \
+	else \
+		map=$$(ls -d $(MAP_DIR)/$(NUM)_* 2>/dev/null | head -1); \
+		if [ -z "$$map" ]; then \
+			echo "No map found for $(LEVEL) in $(MAP_DIR). Using default map."; \
+			uv run python3 -m src.main "maps/easy/03_basic_capacity.txt"; \
+		else \
+			uv run python3 -m src.main "$$map"; \
+		fi; \
+	fi
 clean:
 	rm -rf __pycache__
 	rm -rf src/__pycache__
@@ -36,11 +44,21 @@ clean:
 	rm -rf *.egg-info
 	rm -f output.txt
 	rm -f *.pyc
+	rm -rf .venv
+	rm -f uv.lock
 debug:
-	@if [ -z "$(MAP_DIR)" ]; then echo "Unknown prefix '$(PREFIX)'. Use C, E, H or M."; exit 1; fi
-	@map=$$(ls -d $(MAP_DIR)/$(NUM)_* 2>/dev/null | head -1); \
-	if [ -z "$$map" ]; then echo "No map found for $(LEVEL) in $(MAP_DIR)"; exit 1; fi; \
-	uv run python3 -m pdb -m src.main "$$map"
+	@if [ -z "$(MAP_DIR)" ]; then \
+		echo "Unknown prefix '$(PREFIX)'. Using default map."; \
+		uv run python3 -m pdb -m src.main "maps/easy/03_basic_capacity.txt"; \
+	else \
+		map=$$(ls -d $(MAP_DIR)/$(NUM)_* 2>/dev/null | head -1); \
+		if [ -z "$$map" ]; then \
+			echo "No map found for $(LEVEL) in $(MAP_DIR). Using default map."; \
+			uv run python3 -m pdb -m src.main "maps/easy/03_basic_capacity.txt"; \
+		else \
+			uv run python3 -m pdb -m src.main "$$map"; \
+		fi; \
+	fi
 
 lint:
 	flake8 . --exclude .venv
